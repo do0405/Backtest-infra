@@ -1,36 +1,31 @@
 {
-  "checked_at": "2026-12-05T02:00:17.916982+00:00",
-  "collection_outcome": "success",
-  "core_publication": {
-    "pending_cleanup": "verified",
-    "source_index": "verified",
-    "state": "committed"
-  },
+  "checked_at": "2026-12-05T08:11:38.253822+00:00",
+  "collection_outcome": "not_run",
   "coverage_complete": false,
   "event": "schedule",
   "format": "collection_health_v1",
-  "head_sha": "b26ade49aea27d1d39f02ce5bc0ecbc3600bcd94",
+  "head_sha": "ce842b0f1517c669bd26ad28ad7f3213069568d4",
   "latest_data_release": {
     "commit_sha256": "f2c0bfb80721c19e8946d8e54c821122a4e4cc45ec5cc003eabbd93f7408485f",
     "tag": "offline-core-forward-v1-000000272"
   },
-  "observed_by_run_id": 47457738575,
+  "observed_by_run_id": 47497818078,
   "requires_user": true,
   "run_attempt": 1,
   "workflows": {
     "offline-core-refresh.yml": {
-      "attention": null,
+      "attention": "schedule_stale",
       "latest_completed_schedule": {
         "conclusion": "success",
-        "created_at": "2026-12-04T16:57:28Z",
-        "id": 47381710219,
+        "created_at": "2026-12-05T00:54:33Z",
+        "id": 47457738575,
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": null,
+        "conclusion": "success",
         "created_at": "2026-12-05T00:54:33Z",
         "id": 47457738575,
-        "status": "in_progress"
+        "status": "completed"
       },
       "operator_enabled": true,
       "state": "active"
@@ -56,14 +51,14 @@
       "attention": "schedule_stale",
       "latest_completed_schedule": {
         "conclusion": "success",
-        "created_at": "2026-12-04T11:13:01Z",
-        "id": 47323167961,
+        "created_at": "2026-12-04T21:07:52Z",
+        "id": 47425522723,
         "status": "completed"
       },
       "latest_observed_schedule": {
         "conclusion": null,
-        "created_at": "2026-12-04T21:07:52Z",
-        "id": 47425522723,
+        "created_at": "2026-12-05T03:46:53Z",
+        "id": 47475121488,
         "status": "in_progress"
       },
       "operator_enabled": true,
