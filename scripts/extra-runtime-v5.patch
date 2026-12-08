@@ -1,0 +1,39 @@
+--- a/scripts/remote_extended_cycle.py
++++ b/scripts/remote_extended_cycle.py
+@@ -33,6 +33,7 @@
+ from backtest_data.remote.releases import github,inventory,download_asset,read_state,write_state,zip_store,release_tag
+ from backtest_data.remote.releases import GitHubOperationError
+ from offline_publication import error_details
++from extra_checkpoint_state import read_checkpoint,write_checkpoint
+ from backtest_data.remote.sql import import_bundle
+ from backtest_data.remote.worker import run_cycle
+ from backtest_data.remote.source_handlers import run_owned_handlers,full_manifest_scope
+@@ -149,7 +150,9 @@
+         for name in ('state.json.gz','resume.zip'):
+             asset=download_asset(gh,repo,release,name+'.enc',work/'previous',max_bytes=MAX_PRIVATE_ASSET+HEADER.size+16)
+             decrypt_file(asset,work/name,key=key,binding=f"{stream}:{prior['start_sequence']}:{name}",record=prior['files'][name+'.enc'])
+-        checkpoint=read_state(work/'state.json.gz');restore(work/'resume.zip',work/'resume-incoming',2*1024**3)
++        checkpoint=read_checkpoint(work/'state.json.gz',key=key,binding=f"{stream}:{prior['start_sequence']}",
++            fetch=lambda name,size:download_asset(gh,repo,release,name,work/'previous',max_bytes=size))
++        restore(work/'resume.zip',work/'resume-incoming',2*1024**3)
+         previous=prior['head']['bundle_id'];sequence=prior['end_sequence']+1;prior_hash=digest(path);prior_tag=release['tag_name']
+     collection_seconds=max(0,int(acquisition_deadline-time.monotonic())) if hosted_deadline else 4800
+     if args.budget_seconds is not None:collection_seconds=min(collection_seconds,args.budget_seconds)
+@@ -264,7 +267,7 @@
+         reference={'tag':tag,'sequence':head['sequence'],'start_sequence':sequence,'head':head,
+             'windows_record':windows_record,'resume_record':files['resume.zip.enc']}
+         compact_windows(state,reference=reference,as_of=utcnow())
+-        write_state(work/'next-state.json.gz',state)
++        state_assets=write_checkpoint(work/'next-state.json.gz',state,key=key,binding=f'{stream}:{sequence}')
+         files['state.json.gz.enc']=encrypt_file(work/'next-state.json.gz',work/'state.json.gz.enc',key=key,binding=f'{stream}:{sequence}:state.json.gz')
+         commit={'format':'backtest_encrypted_commit_v1','stream_id':stream,'start_sequence':sequence,'end_sequence':head['sequence'],
+             'previous_bundle_id':previous,'head':head,'previous_tag':prior_tag,'previous_commit_sha256':prior_hash,
+@@ -272,7 +275,7 @@
+             'created_at':utcnow().isoformat(),'coverage_complete':False}
+         commit_path=work/'commit.json';commit_path.write_text(json.dumps(commit,sort_keys=True),encoding='utf-8')
+         read_encrypted_commit(commit_path,stream=stream,bootstrap_hash=binding['sha256'])
+-        publish_release(gh,repo,tag,[*[work/name for name in sorted(files)],work/(windows.name+'.enc'),*raw_assets,*task_assets,commit_path],
++        publish_release(gh,repo,tag,[*[work/name for name in sorted(files)],work/(windows.name+'.enc'),*raw_assets,*task_assets,*state_assets,commit_path],
+             # This tag is a delivery control marker. A stale workflow commit
+             # can require unavailable GITHUB_TOKEN workflow-write permission.
+             target='main',control_target=True,title='Encrypted extra-source checkpoint '+str(head['sequence']),
