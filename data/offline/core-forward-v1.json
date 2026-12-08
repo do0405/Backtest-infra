@@ -1,17 +1,15 @@
 {
   "catalog_sha256": "c44fbc9cef2b0eb036a1328a7a10e09665842b17045baf7f1c209f35a40ccabb",
-  "commit_sha256": "577813ca893fe99745926ed2058532ca818d5115c2691d5b3f772c4ac0449fee",
+  "commit_sha256": "82cec1ba8f5a1b98a848b3427fe54f3f19df8d91bc0f384b9e29b3a39ba0e4db",
   "coverage_complete": false,
   "format": "offline_source_index_v1",
   "provider_status": {
     "alpaca": {
-      "captures": 1,
+      "captures": 24,
       "status": "captured"
     },
     "opendart": {
-      "code": "temporary_transport_error",
-      "error_type": "ProviderError",
-      "status": "deferred"
+      "status": "storage_deferred"
     },
     "sec": {
       "captures": 0,
@@ -24,5 +22,5 @@
     "sec": "2026-12-06"
   },
   "stream_id": "core-forward-v1",
-  "tag": "offline-core-forward-v1-000000293"
+  "tag": "offline-core-forward-v1-000000294"
 }
