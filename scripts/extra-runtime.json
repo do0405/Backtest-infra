@@ -1,5 +1,5 @@
 {
   "format": "extra_runtime_pin_v1",
-  "runtime_tag": "extra-source-runtime-v4-20261120",
-  "runtime_sha256": "63dd19f6106fe62a7cb8afe8e2b905749719b904cf7bdc5fe8f5f3e45c81d55e"
+  "runtime_tag": "extra-source-runtime-v5-20261208",
+  "runtime_sha256": "9da241b4f1340b96368448c3483a72c390ed31ba0566190debaeb57887d43576"
 }
