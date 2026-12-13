@@ -48,7 +48,16 @@ def test_recovery_checks_are_required_on_relevant_main_pushes_without_database()
 def test_production_extra_dispatch_has_no_historical_audit():
     workflow = yaml.safe_load((ROOT/'.github/workflows/remote-extended-refresh.yml').read_text())
     triggers = workflow.get('on', workflow.get(True))
-    assert set(triggers['workflow_dispatch']['inputs']) == {'budget_seconds'}
+    assert set(triggers['workflow_dispatch']['inputs']) == {'budget_seconds', 'delivery_batches'}
+    assert "inputs.delivery_batches == ''" in workflow['jobs']['refresh']['if']
+    deliver = workflow['jobs']['deliver']
+    assert deliver['permissions'] == {'contents': 'read'}
+    assert all(item in deliver['if'] for item in (
+        "github.event_name == 'workflow_dispatch'", "github.ref == 'refs/heads/main'",
+        "inputs.delivery_batches != ''", "github.repository == 'do0405/Backtest-infra'"))
+    assert set(deliver['steps'][-2]['env']) == {'BATCH', 'REMOTE_EXTENDED_DELIVERY_KEY'}
+    assert deliver['steps'][-1]['with']['path'] == 'delivery/*.plx'
+    assert deliver['steps'][-1]['with']['retention-days'] == 1
     assert 'EXTRA_AUDIT_PREVIOUS_SEQUENCE' not in workflow['jobs']['refresh']['steps'][-1]['env']
     assert 'def audit_previous_scope(' not in (ROOT/'scripts/extra-task-archive-v9.patch').read_text()
     assert workflow['jobs']['refresh']['timeout-minutes'] == 350
