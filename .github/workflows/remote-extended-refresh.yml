@@ -2,6 +2,10 @@ name: Encrypted extra source refresh
 on:
   workflow_dispatch:
     inputs:
+      delivery_batches:
+        description: Optional JSON array of pinned Extra release batches for the fixed Price Lab receiver
+        required: false
+        type: string
       budget_seconds:
         description: Bounded extra acquisition with encrypted checkpoint publication margin
         required: false
@@ -10,11 +14,11 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: encrypted-extra-source-forward-owner
+  group: ${{ inputs.delivery_batches && 'price-lab-extra-delivery' || 'encrypted-extra-source-forward-owner' }}
   cancel-in-progress: false
 jobs:
   refresh:
-    if: github.ref == 'refs/heads/main' && vars.REMOTE_EXTENDED_ENABLED == 'true' && vars.REMOTE_EXTENDED_PARTITIONS_READY == 'true' && (github.event_name == 'workflow_dispatch' || vars.REMOTE_EXTENDED_AUTOMATIC_READY == 'true')
+    if: inputs.delivery_batches == '' && github.ref == 'refs/heads/main' && vars.REMOTE_EXTENDED_ENABLED == 'true' && vars.REMOTE_EXTENDED_PARTITIONS_READY == 'true' && (github.event_name == 'workflow_dispatch' || vars.REMOTE_EXTENDED_AUTOMATIC_READY == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     services:
@@ -59,3 +63,35 @@ jobs:
         run: |
           umask 077
           python scripts/remote_extended_launcher.py
+  deliver:
+    if: github.repository == 'do0405/Backtest-infra' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.delivery_batches != ''
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        batch: ${{ fromJSON(inputs.delivery_batches || '[""]') }}
+    name: Deliver data batch
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Verify runner encryption support
+        run: /usr/bin/python3 -I -c 'from cryptography.hazmat.primitives.asymmetric import x25519'
+      - name: Seal only authenticated data deltas for Price Lab
+        env:
+          BATCH: ${{ matrix.batch }}
+          REMOTE_EXTENDED_DELIVERY_KEY: ${{ secrets.REMOTE_EXTENDED_DELIVERY_KEY }}
+        run: |
+          umask 077
+          /usr/bin/python3 -I scripts/extra_delivery.py
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: extra-v1-${{ strategy.job-index }}
+          path: delivery/*.plx
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1

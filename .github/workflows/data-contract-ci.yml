@@ -30,12 +30,12 @@ jobs:
         with:
           python-version: '3.13.13'
       - name: Install data dependencies
-        run: python -m pip install . pytest==8.4.2
+        run: python -m pip install . pytest==8.4.2 cryptography==50.0.2
       - name: Verify ingestion, calendar and PostgreSQL coverage contracts
         run: >-
           python -m pytest
           tests/unit/test_calendar_source.py tests/unit/test_coverage_eligibility.py
-          tests/unit/test_github_setup.py tests/integration/test_coverage_eligibility_sql.py
+          tests/unit/test_extra_delivery.py tests/unit/test_github_setup.py tests/integration/test_coverage_eligibility_sql.py
           --require-postgres -q --junitxml=verification.xml
       - name: Save bounded public verification result
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
