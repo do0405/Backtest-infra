@@ -1,36 +1,31 @@
 {
-  "checked_at": "2026-12-14T02:13:40.005233+00:00",
-  "collection_outcome": "success",
-  "core_publication": {
-    "pending_cleanup": "verified",
-    "source_index": "verified",
-    "state": "committed"
-  },
+  "checked_at": "2026-12-14T03:54:49.951556+00:00",
+  "collection_outcome": "not_run",
   "coverage_complete": false,
   "event": "schedule",
   "format": "collection_health_v1",
-  "head_sha": "da7a118b11ea28531cfed439696c9fefe6112813",
+  "head_sha": "30fab2f787e33b8bd0502ae32cbb3a376ab7520d",
   "latest_data_release": {
     "commit_sha256": "5327d72603b90b14b6c03c0c771c9fdfb820c300ea04dc73518d503824f2d7e8",
     "tag": "offline-core-forward-v1-000000328"
   },
-  "observed_by_run_id": 49180548981,
+  "observed_by_run_id": 49208562689,
   "requires_user": true,
   "run_attempt": 1,
   "workflows": {
     "offline-core-refresh.yml": {
-      "attention": null,
+      "attention": "schedule_stale",
       "latest_completed_schedule": {
         "conclusion": "success",
-        "created_at": "2026-12-13T06:24:11Z",
-        "id": 49076444803,
+        "created_at": "2026-12-13T23:44:29Z",
+        "id": 49180548981,
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": null,
+        "conclusion": "success",
         "created_at": "2026-12-13T23:44:29Z",
         "id": 49180548981,
-        "status": "in_progress"
+        "status": "completed"
       },
       "operator_enabled": true,
       "state": "active"
@@ -55,16 +50,16 @@
     "remote-extended-refresh.yml": {
       "attention": "schedule_stale",
       "latest_completed_schedule": {
-        "conclusion": "success",
-        "created_at": "2026-12-13T06:34:38Z",
-        "id": 49077345016,
+        "conclusion": "failure",
+        "created_at": "2026-12-13T22:11:18Z",
+        "id": 49170789093,
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": null,
+        "conclusion": "failure",
         "created_at": "2026-12-13T22:11:18Z",
         "id": 49170789093,
-        "status": "in_progress"
+        "status": "completed"
       },
       "operator_enabled": true,
       "state": "active"
