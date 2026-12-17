@@ -1,20 +1,15 @@
 {
-  "checked_at": "2026-12-17T00:34:56.675445+00:00",
-  "collection_outcome": "success",
-  "core_publication": {
-    "pending_cleanup": "verified",
-    "source_index": "verified",
-    "state": "committed"
-  },
+  "checked_at": "2026-12-17T06:19:40.660396+00:00",
+  "collection_outcome": "not_run",
   "coverage_complete": false,
   "event": "schedule",
   "format": "collection_health_v1",
-  "head_sha": "c752c7234c6a6619e8fba44f80537c4934d8cd08",
+  "head_sha": "ec810dc5595b974934bb710a04dd0c22e126f745",
   "latest_data_release": {
     "commit_sha256": "8df65b289e99d37fb5da01e1743de29cbc77f07dced6870bdbebcdb42f6564ca",
     "tag": "offline-core-forward-v1-000000341"
   },
-  "observed_by_run_id": 49937210087,
+  "observed_by_run_id": 49990969228,
   "requires_user": true,
   "run_attempt": 1,
   "workflows": {
@@ -22,14 +17,14 @@
       "attention": null,
       "latest_completed_schedule": {
         "conclusion": "success",
-        "created_at": "2026-12-16T17:09:42Z",
-        "id": 49855428130,
+        "created_at": "2026-12-17T00:01:15Z",
+        "id": 49937210087,
         "status": "completed"
       },
       "latest_observed_schedule": {
         "conclusion": null,
-        "created_at": "2026-12-17T00:01:15Z",
-        "id": 49937210087,
+        "created_at": "2026-12-17T05:47:03Z",
+        "id": 49986451142,
         "status": "in_progress"
       },
       "operator_enabled": true,
@@ -53,18 +48,18 @@
       "state": "disabled_manually"
     },
     "remote-extended-refresh.yml": {
-      "attention": "schedule_unsuccessful",
+      "attention": "schedule_stale",
       "latest_completed_schedule": {
-        "conclusion": "failure",
-        "created_at": "2026-12-16T15:35:30Z",
-        "id": 49834666396,
+        "conclusion": "success",
+        "created_at": "2026-12-16T23:13:13Z",
+        "id": 49929174752,
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": null,
+        "conclusion": "success",
         "created_at": "2026-12-16T23:13:13Z",
         "id": 49929174752,
-        "status": "in_progress"
+        "status": "completed"
       },
       "operator_enabled": true,
       "state": "active"
