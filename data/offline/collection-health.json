@@ -1,20 +1,15 @@
 {
-  "checked_at": "2026-12-18T05:42:47.273470+00:00",
-  "collection_outcome": "success",
-  "core_publication": {
-    "pending_cleanup": "verified",
-    "source_index": "verified",
-    "state": "committed"
-  },
+  "checked_at": "2026-12-18T05:43:03.846101+00:00",
+  "collection_outcome": "not_run",
   "coverage_complete": false,
   "event": "schedule",
   "format": "collection_health_v1",
-  "head_sha": "5b92f2e9a2a6a472505dbb7678cf5a3442834e06",
+  "head_sha": "635618ccac1a933f5456a4fd99e159a36809f709",
   "latest_data_release": {
     "commit_sha256": "38ac919a1523a0c6e0a11203e7ca6416e72746b2758369097d9b605ca9fb049f",
     "tag": "offline-core-forward-v1-000000349"
   },
-  "observed_by_run_id": 50230805882,
+  "observed_by_run_id": 50234326088,
   "requires_user": true,
   "run_attempt": 1,
   "workflows": {
@@ -22,15 +17,15 @@
       "attention": null,
       "latest_completed_schedule": {
         "conclusion": "success",
-        "created_at": "2026-12-17T23:36:16Z",
-        "id": 50184622295,
+        "created_at": "2026-12-18T05:15:16Z",
+        "id": 50230805882,
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": null,
+        "conclusion": "success",
         "created_at": "2026-12-18T05:15:16Z",
         "id": 50230805882,
-        "status": "in_progress"
+        "status": "completed"
       },
       "operator_enabled": true,
       "state": "active"
