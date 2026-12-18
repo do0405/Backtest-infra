@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-18T05:43:03.846101+00:00",
+  "checked_at": "2026-12-18T15:11:00.571720+00:00",
   "collection_outcome": "not_run",
   "coverage_complete": false,
   "event": "schedule",
   "format": "collection_health_v1",
-  "head_sha": "635618ccac1a933f5456a4fd99e159a36809f709",
+  "head_sha": "0d8001ff0f5d247d30ba9eee6985da27d94fa5dd",
   "latest_data_release": {
-    "commit_sha256": "38ac919a1523a0c6e0a11203e7ca6416e72746b2758369097d9b605ca9fb049f",
-    "tag": "offline-core-forward-v1-000000349"
+    "commit_sha256": "d0ba267b7c40e8beddedd51395a0f782f5a98180e60e8b1e03ae1fbde949a6ef",
+    "tag": "offline-core-forward-v1-000000351"
   },
-  "observed_by_run_id": 50234326088,
-  "requires_user": true,
+  "observed_by_run_id": 50323486288,
+  "requires_user": false,
   "run_attempt": 1,
   "workflows": {
     "offline-core-refresh.yml": {
@@ -22,10 +22,10 @@
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": "success",
-        "created_at": "2026-12-18T05:15:16Z",
-        "id": 50230805882,
-        "status": "completed"
+        "conclusion": null,
+        "created_at": "2026-12-18T12:38:18Z",
+        "id": 50296909953,
+        "status": "in_progress"
       },
       "operator_enabled": true,
       "state": "active"
@@ -48,18 +48,18 @@
       "state": "disabled_manually"
     },
     "remote-extended-refresh.yml": {
-      "attention": "schedule_stale",
+      "attention": null,
       "latest_completed_schedule": {
         "conclusion": "success",
-        "created_at": "2026-12-17T23:49:07Z",
-        "id": 50186617528,
+        "created_at": "2026-12-18T05:49:58Z",
+        "id": 50235207093,
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": "success",
-        "created_at": "2026-12-17T23:49:07Z",
-        "id": 50186617528,
-        "status": "completed"
+        "conclusion": null,
+        "created_at": "2026-12-18T13:15:52Z",
+        "id": 50303032231,
+        "status": "in_progress"
       },
       "operator_enabled": true,
       "state": "active"
