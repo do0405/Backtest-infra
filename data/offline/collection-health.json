@@ -1,20 +1,25 @@
 {
-  "checked_at": "2026-12-19T14:26:37.404209+00:00",
-  "collection_outcome": "not_run",
+  "checked_at": "2026-12-19T16:22:47.206158+00:00",
+  "collection_outcome": "success",
+  "core_publication": {
+    "pending_cleanup": "verified",
+    "source_index": "verified",
+    "state": "committed"
+  },
   "coverage_complete": false,
   "event": "schedule",
   "format": "collection_health_v1",
-  "head_sha": "5a16a4356d083e2ee4eabf5b2826680efb5c3261",
+  "head_sha": "5a0ee83efa43fdc65c03460eb9dee59d4ce166e8",
   "latest_data_release": {
-    "commit_sha256": "9b19ca8f45f466c0f0ae286ca01f51601fe630d0f84b74073074c18a998d50c1",
-    "tag": "offline-core-forward-v1-000000358"
+    "commit_sha256": "c0efbcb9e4fe1a127880f8a4fdf4ebd31ae31d157f00e68c422c7d7b560da8d7",
+    "tag": "offline-core-forward-v1-000000360"
   },
-  "observed_by_run_id": 50498784729,
-  "requires_user": false,
+  "observed_by_run_id": 50484479351,
+  "requires_user": true,
   "run_attempt": 1,
   "workflows": {
     "offline-core-refresh.yml": {
-      "attention": null,
+      "attention": "schedule_stale",
       "latest_completed_schedule": {
         "conclusion": "success",
         "created_at": "2026-12-19T05:04:27Z",
