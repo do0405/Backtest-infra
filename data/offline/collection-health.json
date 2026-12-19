@@ -1,15 +1,20 @@
 {
-  "checked_at": "2026-12-19T05:32:52.154760+00:00",
-  "collection_outcome": "not_run",
+  "checked_at": "2026-12-19T05:38:51.678137+00:00",
+  "collection_outcome": "success",
+  "core_publication": {
+    "pending_cleanup": "verified",
+    "source_index": "verified",
+    "state": "committed"
+  },
   "coverage_complete": false,
   "event": "schedule",
   "format": "collection_health_v1",
   "head_sha": "59abfb7529ea05db779e8016140adcc80586895b",
   "latest_data_release": {
-    "commit_sha256": "ba34ba89dd9c1cd3b31858f8fc40c1aad6268a83fb5a075dd46640f1c4ea5581",
-    "tag": "offline-core-forward-v1-000000355"
+    "commit_sha256": "cb78a9967afecf5297a9eb8d71401b6beda85691edfd8301224cc14a3fa573d4",
+    "tag": "offline-core-forward-v1-000000356"
   },
-  "observed_by_run_id": 50449412205,
+  "observed_by_run_id": 50446765680,
   "requires_user": true,
   "run_attempt": 1,
   "workflows": {
