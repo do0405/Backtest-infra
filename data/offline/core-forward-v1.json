@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "c44fbc9cef2b0eb036a1328a7a10e09665842b17045baf7f1c209f35a40ccabb",
-  "commit_sha256": "5dd4a91840aaea72c6d29a5bfaeca1338fbc757d705b963375926ba0663b58c6",
+  "commit_sha256": "ba34ba89dd9c1cd3b31858f8fc40c1aad6268a83fb5a075dd46640f1c4ea5581",
   "coverage_complete": false,
   "format": "offline_source_index_v1",
   "provider_status": {
@@ -23,5 +23,5 @@
     "sec": "2026-12-17"
   },
   "stream_id": "core-forward-v1",
-  "tag": "offline-core-forward-v1-000000354"
+  "tag": "offline-core-forward-v1-000000355"
 }
