@@ -1,36 +1,31 @@
 {
-  "checked_at": "2026-12-20T01:15:03.662952+00:00",
-  "collection_outcome": "success",
-  "core_publication": {
-    "pending_cleanup": "verified",
-    "source_index": "verified",
-    "state": "committed"
-  },
+  "checked_at": "2026-12-20T05:27:56.029348+00:00",
+  "collection_outcome": "not_run",
   "coverage_complete": false,
   "event": "schedule",
   "format": "collection_health_v1",
-  "head_sha": "a7cec7259a216a9837e1f21667865a0fcb3477c9",
+  "head_sha": "765fbaa1992aebe542c7e13452c19c5583a5a93d",
   "latest_data_release": {
     "commit_sha256": "691ce93e2cdef0b0b7143b56ad15bd7f99b371c71ae025542f50322eb7c8f75b",
     "tag": "offline-core-forward-v1-000000363"
   },
-  "observed_by_run_id": 50561915254,
-  "requires_user": false,
+  "observed_by_run_id": 50586036421,
+  "requires_user": true,
   "run_attempt": 1,
   "workflows": {
     "offline-core-refresh.yml": {
-      "attention": null,
+      "attention": "schedule_stale",
       "latest_completed_schedule": {
         "conclusion": "success",
-        "created_at": "2026-12-19T21:13:30Z",
-        "id": 50540448599,
+        "created_at": "2026-12-20T00:54:28Z",
+        "id": 50561915254,
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": null,
+        "conclusion": "success",
         "created_at": "2026-12-20T00:54:28Z",
         "id": 50561915254,
-        "status": "in_progress"
+        "status": "completed"
       },
       "operator_enabled": true,
       "state": "active"
@@ -53,18 +48,18 @@
       "state": "disabled_manually"
     },
     "remote-extended-refresh.yml": {
-      "attention": null,
+      "attention": "schedule_stale",
       "latest_completed_schedule": {
         "conclusion": "success",
-        "created_at": "2026-12-19T18:44:11Z",
-        "id": 50525335427,
+        "created_at": "2026-12-19T23:24:40Z",
+        "id": 50553474386,
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": null,
+        "conclusion": "success",
         "created_at": "2026-12-19T23:24:40Z",
         "id": 50553474386,
-        "status": "in_progress"
+        "status": "completed"
       },
       "operator_enabled": true,
       "state": "active"
