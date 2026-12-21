@@ -1,35 +1,30 @@
 {
-  "checked_at": "2026-12-21T00:58:31.726925+00:00",
-  "collection_outcome": "success",
-  "core_publication": {
-    "pending_cleanup": "verified",
-    "source_index": "verified",
-    "state": "committed"
-  },
+  "checked_at": "2026-12-21T05:59:40.736336+00:00",
+  "collection_outcome": "not_run",
   "coverage_complete": false,
   "event": "schedule",
   "format": "collection_health_v1",
-  "head_sha": "d600aca870138f43555231640a19101884a41be5",
+  "head_sha": "0e191e9db6be265b4050dc8da4e1d88226427ab7",
   "latest_data_release": {
     "commit_sha256": "f4aef481adb2f09c26d275bb0914a38a796ba1a0b9227ab580f75f07cee2dc7c",
     "tag": "offline-core-forward-v1-000000367"
   },
-  "observed_by_run_id": 50694930266,
-  "requires_user": false,
+  "observed_by_run_id": 50739373353,
+  "requires_user": true,
   "run_attempt": 1,
   "workflows": {
     "offline-core-refresh.yml": {
       "attention": null,
       "latest_completed_schedule": {
         "conclusion": "success",
-        "created_at": "2026-12-20T20:00:32Z",
-        "id": 50672983417,
+        "created_at": "2026-12-20T23:29:41Z",
+        "id": 50694930266,
         "status": "completed"
       },
       "latest_observed_schedule": {
         "conclusion": null,
-        "created_at": "2026-12-20T23:29:41Z",
-        "id": 50694930266,
+        "created_at": "2026-12-21T05:31:29Z",
+        "id": 50735880975,
         "status": "in_progress"
       },
       "operator_enabled": true,
@@ -53,18 +48,18 @@
       "state": "disabled_manually"
     },
     "remote-extended-refresh.yml": {
-      "attention": null,
+      "attention": "schedule_stale",
       "latest_completed_schedule": {
-        "conclusion": "success",
-        "created_at": "2026-12-20T18:45:37Z",
-        "id": 50665103862,
+        "conclusion": "failure",
+        "created_at": "2026-12-20T23:47:52Z",
+        "id": 50696763688,
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": null,
+        "conclusion": "failure",
         "created_at": "2026-12-20T23:47:52Z",
         "id": 50696763688,
-        "status": "in_progress"
+        "status": "completed"
       },
       "operator_enabled": true,
       "state": "active"
