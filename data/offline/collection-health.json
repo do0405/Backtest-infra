@@ -1,15 +1,15 @@
 {
-  "checked_at": "2026-12-24T11:48:04.921881+00:00",
+  "checked_at": "2026-12-24T19:03:08.034343+00:00",
   "collection_outcome": "not_run",
   "coverage_complete": false,
   "event": "schedule",
   "format": "collection_health_v1",
-  "head_sha": "0ff13a7c6e9c9c7d9c8a010c2137cfa4e37c2b0a",
+  "head_sha": "459a8ce6f83713142b910c91886d07b98dda287c",
   "latest_data_release": {
-    "commit_sha256": "7cc16d5966718b4a66ade171ab3aba588b1d729b18cffb8e73e96c5b5861b689",
-    "tag": "offline-core-forward-v1-000000381"
+    "commit_sha256": "f567f441d1b9b8fc02ec3bd1250ea3509eef94a51f48c5097c00266347a951b3",
+    "tag": "offline-core-forward-v1-000000382"
   },
-  "observed_by_run_id": 51578566471,
+  "observed_by_run_id": 51649153783,
   "requires_user": false,
   "run_attempt": 1,
   "workflows": {
@@ -22,10 +22,10 @@
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": "success",
-        "created_at": "2026-12-24T08:47:30Z",
-        "id": 51548835104,
-        "status": "completed"
+        "conclusion": null,
+        "created_at": "2026-12-24T17:14:35Z",
+        "id": 51632340783,
+        "status": "in_progress"
       },
       "operator_enabled": true,
       "state": "active"
@@ -51,15 +51,15 @@
       "attention": null,
       "latest_completed_schedule": {
         "conclusion": "success",
-        "created_at": "2026-12-24T00:42:57Z",
-        "id": 51475570740,
+        "created_at": "2026-12-24T17:25:18Z",
+        "id": 51634070066,
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": null,
-        "created_at": "2026-12-24T09:14:32Z",
-        "id": 51553318455,
-        "status": "in_progress"
+        "conclusion": "success",
+        "created_at": "2026-12-24T17:25:18Z",
+        "id": 51634070066,
+        "status": "completed"
       },
       "operator_enabled": true,
       "state": "active"
