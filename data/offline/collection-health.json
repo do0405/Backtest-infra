@@ -1,15 +1,20 @@
 {
-  "checked_at": "2026-12-25T15:53:20.561546+00:00",
-  "collection_outcome": "not_run",
+  "checked_at": "2026-12-25T16:00:17.969319+00:00",
+  "collection_outcome": "committed_with_warnings",
+  "core_publication": {
+    "pending_cleanup": "verified",
+    "source_index": "deferred",
+    "state": "committed"
+  },
   "coverage_complete": false,
   "event": "schedule",
   "format": "collection_health_v1",
-  "head_sha": "6cfe6c00d1e4af59a39e4e248a5215a7b86bb7d5",
+  "head_sha": "a749b5a188b8ff6516df0af49b7d611fd5636010",
   "latest_data_release": {
-    "commit_sha256": "94e9402c934ccd203500c121c5526fcf324486ac2d5b406d84734a3ba291c8d5",
-    "tag": "offline-core-forward-v1-000000388"
+    "commit_sha256": "eb34d8b287e5879402a77a596abb32acb7a5c6aaeceba59ede07f2cc0f37f3dd",
+    "tag": "offline-core-forward-v1-000000389"
   },
-  "observed_by_run_id": 51810227648,
+  "observed_by_run_id": 51793829347,
   "requires_user": true,
   "run_attempt": 1,
   "workflows": {
@@ -48,7 +53,7 @@
       "state": "disabled_manually"
     },
     "remote-extended-refresh.yml": {
-      "attention": "schedule_stale",
+      "attention": "schedule_unsuccessful",
       "latest_completed_schedule": {
         "conclusion": "failure",
         "created_at": "2026-12-25T06:52:30Z",
@@ -56,10 +61,10 @@
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": "failure",
-        "created_at": "2026-12-25T06:52:30Z",
-        "id": 51742825793,
-        "status": "completed"
+        "conclusion": null,
+        "created_at": "2026-12-25T15:56:14Z",
+        "id": 51810588056,
+        "status": "in_progress"
       },
       "operator_enabled": true,
       "state": "active"
