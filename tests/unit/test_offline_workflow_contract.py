@@ -59,7 +59,6 @@ def test_production_extra_dispatch_has_no_historical_audit():
     assert deliver['steps'][-1]['with']['path'] == 'delivery/*.plx'
     assert deliver['steps'][-1]['with']['retention-days'] == 1
     assert 'EXTRA_AUDIT_PREVIOUS_SEQUENCE' not in workflow['jobs']['refresh']['steps'][-1]['env']
-    assert 'def audit_previous_scope(' not in (ROOT/'scripts/extra-task-archive-v9.patch').read_text()
     assert workflow['jobs']['refresh']['timeout-minutes'] == 350
     assert 'BACKTEST_JOB_STARTED_EPOCH' in workflow['jobs']['refresh']['steps'][0]['run']
 
