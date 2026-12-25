@@ -1,35 +1,35 @@
 {
-  "checked_at": "2026-12-25T16:00:17.969319+00:00",
-  "collection_outcome": "committed_with_warnings",
+  "checked_at": "2026-12-25T19:50:04.280446+00:00",
+  "collection_outcome": "success",
   "core_publication": {
-    "pending_cleanup": "verified",
-    "source_index": "deferred",
-    "state": "committed"
+    "pending_cleanup": null,
+    "source_index": "verified",
+    "state": "recovered"
   },
   "coverage_complete": false,
   "event": "schedule",
   "format": "collection_health_v1",
-  "head_sha": "a749b5a188b8ff6516df0af49b7d611fd5636010",
+  "head_sha": "31b8c09ce0ad9e91cd32a45c4611335dc5562ba7",
   "latest_data_release": {
     "commit_sha256": "eb34d8b287e5879402a77a596abb32acb7a5c6aaeceba59ede07f2cc0f37f3dd",
     "tag": "offline-core-forward-v1-000000389"
   },
-  "observed_by_run_id": 51793829347,
-  "requires_user": true,
+  "observed_by_run_id": 51838849052,
+  "requires_user": false,
   "run_attempt": 1,
   "workflows": {
     "offline-core-refresh.yml": {
       "attention": null,
       "latest_completed_schedule": {
         "conclusion": "success",
-        "created_at": "2026-12-25T05:55:05Z",
-        "id": 51735384142,
+        "created_at": "2026-12-25T13:40:07Z",
+        "id": 51793829347,
         "status": "completed"
       },
       "latest_observed_schedule": {
         "conclusion": null,
-        "created_at": "2026-12-25T13:40:07Z",
-        "id": 51793829347,
+        "created_at": "2026-12-25T19:48:13Z",
+        "id": 51838849052,
         "status": "in_progress"
       },
       "operator_enabled": true,
@@ -53,18 +53,18 @@
       "state": "disabled_manually"
     },
     "remote-extended-refresh.yml": {
-      "attention": "schedule_unsuccessful",
+      "attention": null,
       "latest_completed_schedule": {
-        "conclusion": "failure",
-        "created_at": "2026-12-25T06:52:30Z",
-        "id": 51742825793,
+        "conclusion": "success",
+        "created_at": "2026-12-25T15:56:14Z",
+        "id": 51810588056,
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": null,
+        "conclusion": "success",
         "created_at": "2026-12-25T15:56:14Z",
         "id": 51810588056,
-        "status": "in_progress"
+        "status": "completed"
       },
       "operator_enabled": true,
       "state": "active"
