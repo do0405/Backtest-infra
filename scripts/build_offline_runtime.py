@@ -22,9 +22,9 @@ BUILDS = {
         'helpers': ('offline_publication.py', 'offline_outbox.py'),
     },
     'extra': {
-        'base_tag': 'extra-source-runtime-v4-20261120',
-        'base_sha256': '63dd19f6106fe62a7cb8afe8e2b905749719b904cf7bdc5fe8f5f3e45c81d55e',
-        'patch': 'extra-runtime-v5.patch',
+        'base_tag': 'extra-source-runtime-v5-20261208',
+        'base_sha256': '9da241b4f1340b96368448c3483a72c390ed31ba0566190debaeb57887d43576',
+        'patch': 'extra-runtime-v6.patch',
         'helpers': ('offline_publication.py','extra_checkpoint_state.py'),
         'hosted_scripts': {'remote_extended_cycle.py', 'remote-extended-requirements.txt', 'remote-requirements.txt',
                            'offline_publication.py','extra_checkpoint_state.py'},

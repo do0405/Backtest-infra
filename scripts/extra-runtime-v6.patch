@@ -1,0 +1,55 @@
+--- a/scripts/remote_extended_cycle.py
++++ b/scripts/remote_extended_cycle.py
+@@ -231,6 +231,7 @@ def main(argv=None):
+             print(json.dumps({'status':'extra_price_queue_reconciled',
+                 'previous_sequence':prior['end_sequence'],'previous_tag':prior_tag,
+                 'stored_evidence':evidence,'totals':totals,'by_market':counts}),flush=True)
++        state={}
+         with raw_identity_registration(archive):
+             result=run_cycle(engine,raw,ownership=configuration,planned_jobs=partial(forward_jobs,engine,configuration,as_of=cycle_as_of),
+                 incoming_bundles=[],output_root=work/'outgoing',transport_root=store,stream_id=stream,sequence=sequence,
+@@ -238,8 +239,10 @@ def main(argv=None):
+                 previous_bundle_id=previous,source_handlers=partial(run_owned_handlers,resume_resolver=resolver),source_handler_budget_seconds=collection_seconds,
+                 rate_admission=lambda session:configure_rate_partitions(session,allowance,fsc_allowance=fsc_allowance,binding_id=configuration['handoff_id']),postprocess=None,
+                 task_archive_output_root=work/'task-archive-output',price_as_of=cycle_as_of,
+-                acquisition_deadline=acquisition_deadline)
+-        head=result['head'];state=unpack(read_manifest(store/'bundles'/head['bundle_id'])['checkpoint'])
++                acquisition_deadline=acquisition_deadline,retained_checkpoint=state)
++        head=result['head']
++        # Chunked export assigns the final cursor while writing the last manifest.
++        state.update(unpack(read_manifest(store/'bundles'/head['bundle_id'])['checkpoint']))
+         state.update(handoff_id=configuration['handoff_id'],forward_start=configuration['forward_start'])
+         tag=release_tag(stream,head['sequence'],attempt=os.environ['GITHUB_RUN_ID']+'-a'+os.environ.get('GITHUB_RUN_ATTEMPT','1'))
+         zip_store(store,work/'delta.zip')
+--- a/src/backtest_data/remote/worker.py
++++ b/src/backtest_data/remote/worker.py
+@@ -30,8 +30,10 @@ def run_cycle(engine, raw_root, *, ownership, planned_jobs, incoming_bundles, ou
+               source_handlers=None,source_handler_budget_seconds=120,rate_admission=None,
+               acquisition_deadline=None,phase_callback=None,
+               task_archive_input_root=None,task_archive_output_root=None,task_archive_input_sequence=None,
+-              price_as_of=None):
++              price_as_of=None,retained_checkpoint=None):
+     slots = validate_ownership(ownership)
++    if retained_checkpoint is not None and (type(retained_checkpoint) is not dict or retained_checkpoint):
++        raise ValueError('empty retained checkpoint output required')
+     if (not math.isfinite(budget_seconds) or budget_seconds < 0
+             or acquisition_deadline is None and not 0 < budget_seconds <= 14400):
+         raise ValueError("bounded remote execution window required")
+@@ -250,10 +252,16 @@ def run_cycle(engine, raw_root, *, ownership, planned_jobs, incoming_bundles, ou
+             phase('task_state_archive_write_started')
+             durable_checkpoint=detach_checkpoint(durable_checkpoint,task_archive_output_root,binding=archive_binding)
+             phase('task_state_archive_write_completed')
++        manifest_checkpoint=durable_checkpoint
++        if retained_checkpoint is not None:
++            # The caller stores this state in its own bounded assets. A second
++            # copy in the delta manifest would make its fixed bound limit all work.
++            retained_checkpoint.update(loads(dumps(durable_checkpoint)))
++            manifest_checkpoint={key:durable_checkpoint[key] for key in ('version','data_export_cursor','coverage_complete')}
+         phase('checkpoint_snapshot_completed')
+         phase('checkpoint_export_started')
+         paths = export_deltas(session, roots, output_root, stream_id=stream_id, sequence=sequence,
+-                            scope=scope, checkpoint=durable_checkpoint, raw_root=raw_root,previous_bundle_id=previous_bundle_id)
++                            scope=scope, checkpoint=manifest_checkpoint, raw_root=raw_root,previous_bundle_id=previous_bundle_id)
+     phase('checkpoint_export_completed')
+     phase('folder_publication_started')
+     counts = {}
