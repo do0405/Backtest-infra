@@ -1,6 +1,6 @@
 {
   "catalog_sha256": "c44fbc9cef2b0eb036a1328a7a10e09665842b17045baf7f1c209f35a40ccabb",
-  "commit_sha256": "894fee1ca604164ba53e6da9e353ee0231122857ecdc5876613d6b7d5a4c4043",
+  "commit_sha256": "75e64da3ff52a9e3a088da6e69ee974a5a8cc6b29c110318c244057350885e3f",
   "coverage_complete": false,
   "format": "offline_source_index_v1",
   "provider_status": {
@@ -9,21 +9,19 @@
       "status": "captured"
     },
     "opendart": {
-      "code": "temporary_transport_error",
-      "error_type": "ProviderError",
-      "status": "deferred"
+      "captures": 0,
+      "status": "captured"
     },
     "sec": {
-      "code": "remote_budget_deferred",
-      "error_type": "ProviderError",
-      "status": "deferred"
+      "captures": 0,
+      "status": "captured"
     }
   },
   "source_watermarks": {
     "alpaca": "2026-12-29",
     "opendart": "2026-12-29",
-    "sec": "2026-12-28"
+    "sec": "2026-12-29"
   },
   "stream_id": "core-forward-v1",
-  "tag": "offline-core-forward-v1-000000414"
+  "tag": "offline-core-forward-v1-000000415"
 }
