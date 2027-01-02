@@ -1,20 +1,25 @@
 {
-  "checked_at": "2027-01-01T22:22:51.036240+00:00",
-  "collection_outcome": "not_run",
+  "checked_at": "2027-01-02T00:06:32.156518+00:00",
+  "collection_outcome": "success",
+  "core_publication": {
+    "pending_cleanup": "verified",
+    "source_index": "verified",
+    "state": "committed"
+  },
   "coverage_complete": false,
   "event": "schedule",
   "format": "collection_health_v1",
-  "head_sha": "b98b3ddfb1f27798ab740da9bfda6d5d76bd1e1d",
+  "head_sha": "a2b9231b34df65df4fb060f30f18b4882d213446",
   "latest_data_release": {
-    "commit_sha256": "a655afd05bbc2a1fd1457c5d2fe2e11842d962571deed5895048f25c2dd3ee87",
-    "tag": "offline-core-forward-v1-000000427"
+    "commit_sha256": "9396b95af27b3d86f0cbd69ecb3d814e94bca67dadfbbb484077c24f2ff447fe",
+    "tag": "offline-core-forward-v1-000000428"
   },
-  "observed_by_run_id": 53208770463,
-  "requires_user": true,
+  "observed_by_run_id": 53216849620,
+  "requires_user": false,
   "run_attempt": 1,
   "workflows": {
     "offline-core-refresh.yml": {
-      "attention": "schedule_stale",
+      "attention": null,
       "latest_completed_schedule": {
         "conclusion": "success",
         "created_at": "2027-01-01T16:38:50Z",
@@ -22,10 +27,10 @@
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": "success",
-        "created_at": "2027-01-01T16:38:50Z",
-        "id": 53167272694,
-        "status": "completed"
+        "conclusion": null,
+        "created_at": "2027-01-01T23:32:50Z",
+        "id": 53216849620,
+        "status": "in_progress"
       },
       "operator_enabled": true,
       "state": "active"
@@ -48,7 +53,7 @@
       "state": "disabled_manually"
     },
     "remote-extended-refresh.yml": {
-      "attention": "schedule_stale",
+      "attention": null,
       "latest_completed_schedule": {
         "conclusion": "success",
         "created_at": "2027-01-01T16:53:11Z",
@@ -56,10 +61,10 @@
         "status": "completed"
       },
       "latest_observed_schedule": {
-        "conclusion": "success",
-        "created_at": "2027-01-01T16:53:11Z",
-        "id": 53169001033,
-        "status": "completed"
+        "conclusion": null,
+        "created_at": "2027-01-02T00:01:36Z",
+        "id": 53220040827,
+        "status": "in_progress"
       },
       "operator_enabled": true,
       "state": "active"
